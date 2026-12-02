@@ -4,6 +4,7 @@
   --paper: #f6f4ed;
   --line: #c7c8b9;
   --rust: #894020;
+  --tactise-blue: #00b3f2;
   --inset: clamp(1rem, 4vw, 4rem);
   --content: min(80rem, calc(100% - 2 * var(--inset)));
   --gap: clamp(.65rem, 1.4vw, 1.25rem);
@@ -96,3 +97,21 @@ p { max-width: 76ch; margin: .5em 0 1em; }
 @container (max-width: 37rem) { .grid { --cols: 2; } }
 @container (max-width: 18rem) { .grid { --cols: 1; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.telegram-contact {
+  position: fixed;
+  z-index: 2;
+  right: max(clamp(.875rem, 2vw, 2rem), env(safe-area-inset-right));
+  bottom: max(clamp(.875rem, 2vw, 2rem), env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: clamp(2.875rem, 4vw, 3.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: var(--tactise-blue);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 22%);
+}
+.telegram-contact:hover { background: #008cbc; }
+.telegram-contact svg { display: block; }
+#result { padding-bottom: max(5rem, calc(4.5rem + env(safe-area-inset-bottom))); }
