@@ -4,7 +4,12 @@ blockquote{margin:14px 0 28px;padding:17px 22px;border-left:4px solid var(--rust
 
 .speech{box-sizing:border-box;width:100%;max-width:898px}.speech picture,.speech img{display:block}.speech img{width:100%;height:auto}@media(max-width:620px){.speech{padding:14px;max-width:357px}}
 
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.vacancy-link { font-size: 14px; white-space: nowrap; text-decoration: none; }
+.vacancy-link:hover { text-decoration: underline; }
 header .apply {
+  background: transparent;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
@@ -19,7 +24,7 @@ header .apply {
 }
 header .apply:hover { border-color: currentColor; background: #343a32; }
 
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
   header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -33,7 +38,7 @@ header .apply:hover { border-color: currentColor; background: #343a32; }
     margin: 0;
     gap: 4px 16px;
   }
-  header .apply { grid-area: 1 / 2; }
+  header .header-actions { grid-area: 1 / 2; }
 }
 
 .grid.items {
@@ -52,3 +57,31 @@ header .apply:hover { border-color: currentColor; background: #343a32; }
 @media (max-width: 760px) {
   .grid.items { --columns: 2; --gutter: 11px; }
 }
+
+@media (max-width: 540px) {
+  header { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+  header .header-actions { grid-area: auto; flex-wrap: wrap; gap: 6px 12px; }
+}
+#submission {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+}
+#submission::backdrop { background: rgb(16 19 18 / 65%); }
+#submission h2 { font-size: 32px; }
+#submission p { margin: 0 0 24px; }
+#submission a { color: var(--rust); overflow-wrap: anywhere; }
+#submission button {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid #ca7131; outline-offset: 3px; }
